@@ -202,4 +202,4 @@ do{
     console.log(i*5)
     i++;
 }
-while(i<11);
+while(i<11);                                                                                                                                                gi
