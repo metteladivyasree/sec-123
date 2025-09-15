@@ -1,0 +1,45 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(100, 148, 237, 0.599);
+
+}
+body {
+
+}
+h1{
+    color: bisque;
+}
+section{ 
+    background: rgba(30, 192, 138, 0.329) ;
+    padding: : 20px;
+    margin: 20px auto;
+    border-radius : 10px;
+    max-width: 400px;
+    box-shadow :  0 2px 6px  rgba(0,0,0,0.1);
+
+}
+input,button{
+    padding: 10px;
+    margin:5px;
+    font-size:16px;
+
+}
+button{
+    background: rgba(147, 16, 11, 0.84);
+    color:rgba(255, 254, 240, 0.696);
+    border:none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover{
+   background: rgb(234, 255, 0);
+}
+    
+
+}
+#weather
+margin-top: 20px;
+font-size: 18px;
+}
