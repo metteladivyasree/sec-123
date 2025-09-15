@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Simple To-Do List</title>
+    
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #todoList li {
+            margin: 5px 0;
+        }
+        .completed {
+            background-color: rgb(86, 207, 90);
+            text-decoration: line-through;
+        }
+        .task-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        .task-container span {
+            flex: 1;
+        }
+        .task-container button {
+            margin-left: 10px;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>My To-Do List</h2>
+    <input type="text" id="taskInput" placeholder="Enter a new task" />
+    <button id="addTaskBtn">Add Task</button>
+
+    <ul id="todoList"></ul>
+
+    <ul id="predefinedTasks">
+        <li class="task-container">
+            <span>Task 1</span>
+            <button class="completeTaskBtn">Task Completed</button>
+        </li>
+        <li class="task-container">
+            <span>Task 2</span>
+            <button class="completeTaskBtn">Task Completed</button>
+        </li>
+        <li class="task-container">
+            <span>Task 3</span>
+            <button class="completeTaskBtn">Task Completed</button>
+        </li>
+    </ul>
+
+    <script>
+        $(document).ready(function() {
+            // Add new task
+            $("#addTaskBtn").click(function() {
+                let task = $("#taskInput").val().trim();
+                
+                if(task !== "") {
+                    let newTask = `
+                        <li class="task-container">
+                            <span>${task}</span>
+                            <button class="completeTaskBtn">Task Completed</button>
+                        </li>
+                    `;
+                    $("#todoList").append(newTask);
+                    $("#taskInput").val(""); // Clear input after adding
+                } else {
+                    alert("Please enter a task.");
+                }
+            });
+
+            // Handle task completed button click
+            $(document).on("click", ".completeTaskBtn", function() {
+                $(this).toggleClass("completed");
+            });
+        });
+    </script>
+
+</body>
+</html>
+
