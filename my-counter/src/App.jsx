@@ -1,52 +1,19 @@
 import { useState } from 'react'
 
-function App() {
-  const [input, setInput] = useState("")
+function Counter() {
+  const [count, setCount] = useState(0)
 
-  const handleClick = (value) => {
-    setInput(input + value)
-  }
-
-  const calculate = () => {
-    try {
-      setInput(eval(input).toString())
-    } catch {
-      setInput("Error")
-    }
-  }
-
-  const clear = () => {
-    setInput("")
-  }
-
-  return (
-    <div style={{ textAlign: "center", marginTop: "50px" }}>
-      <h1>Calculator</h1>
-      <input 
-        type="text" 
-        value={input} 
-        readOnly 
-        style={{ width: "200px", fontSize: "20px", textAlign: "right" }}
-      />
-      <div style={{ marginTop: "10px" }}>
-        {["1","2","3","+","4","5","6","-","7","8","9","*","0",".","=","/"].map((btn) =>
-          btn === "=" ? (
-            <button key={btn} onClick={calculate} style={{ width: "40px", height: "40px", margin: "5px" }}>
-              {btn}
-            </button>
-          ) : (
-            <button key={btn} onClick={() => handleClick(btn)} style={{ width: "40px", height: "40px", margin: "5px" }}>
-              {btn}
-            </button>
-          )
-        )}
-        <button onClick={clear} style={{ width: "90px", height: "40px", margin: "5px" }}>
-          Clear
-        </button>
-      </div>
-    </div>
+  return (<div className="App">
+    <h2>counter:{count}</h2>
+    <button onClick={() => setCount(count + 1)}>Increment</button>
+    <button onClick={() => setCount(count - 1)}>Decrement</button>
+    <button onClick={() => setCount(0)}>reset</button>
+  </div>
   )
+
+
 }
 
-export default App
+export default Counter
 
+        
